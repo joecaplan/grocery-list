@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Joshua Tree Provisions</title>
+<meta name="claude:search" content="A shared, live grocery and packing list themed on Joshua Tree desert at golden hour. Add your own categories and items, set a quantity on each item, and check things off together in real time. Also known as a shopping list, desert road trip checklist or camping provisions list.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Karla:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f6e8d2;--bg2:#efd5b0;--card:#fcf4e4;--ink:#3b2a20;--muted:#80695a;--sage:#667b45;--terra:#b94f28;--line:#e0cba6;--onaccent:#fff;
+  --sky1:#f8dcb4;--sky2:#f3ae7e;--sky3:#e98a68;--sun:#fff2c4;--r1:#cf9272;--r2:#a65f42;--tree:#3b3226;--stars:0;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#17132a;--bg2:#241a3a;--card:#241d3a;--ink:#f0e6d6;--muted:#b3a5c2;--sage:#9bb27a;--terra:#ee9166;--line:#3d3358;--onaccent:#17132a;
+  --sky1:#1b1a3a;--sky2:#3b2a5c;--sky3:#8a4562;--sun:#f1ead2;--r1:#3a2a4a;--r2:#261b35;--tree:#0e0a17;--stars:1;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#17132a;--bg2:#241a3a;--card:#241d3a;--ink:#f0e6d6;--muted:#b3a5c2;--sage:#9bb27a;--terra:#ee9166;--line:#3d3358;--onaccent:#17132a;
+  --sky1:#1b1a3a;--sky2:#3b2a5c;--sky3:#8a4562;--sun:#f1ead2;--r1:#3a2a4a;--r2:#261b35;--tree:#0e0a17;--stars:1;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Karla,system-ui,sans-serif;font-size:1.05rem;line-height:1.35}
+.hero{display:block;width:100%;height:190px}
+.stars{opacity:var(--stars)}
+main{max-width:580px;margin:0 auto;padding:6px 16px 48px}
+header{text-align:center;margin:10px 0 18px}
+h1{font-family:Rye,Georgia,serif;font-weight:400;font-size:2rem;line-height:1.1;margin:0 0 6px;color:var(--terra)}
+.tag{margin:0 auto 12px;color:var(--muted);font-style:italic;max-width:34ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{font-size:.82rem;font-weight:600;letter-spacing:.03em;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;color:var(--muted)}
+.chip.on{color:var(--sage);border-color:var(--sage)}
+section,.empty{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden;box-shadow:0 2px 0 var(--line)}
+.empty{padding:20px 18px;text-align:center;color:var(--muted)}
+.empty svg{width:56px;height:80px;color:var(--sage);display:block;margin:0 auto 6px}
+.ch{display:flex;align-items:center;gap:10px;padding:14px 12px 6px 16px}
+.ch svg{width:24px;height:34px;flex:none;color:var(--sage)}
+h2{flex:1;margin:0;font-size:1.1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--terra);overflow-wrap:anywhere}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:9px 12px 9px 16px;border-top:1px solid var(--line)}
+li:first-child{border-top:1px solid var(--line)}
+li label{flex:1;display:flex;align-items:center;gap:12px;cursor:pointer;min-width:0}
+li span.n{overflow-wrap:anywhere}
+li.done span.n{color:var(--muted);text-decoration:line-through}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--sage);border-radius:8px;display:grid;place-content:center;background:transparent}
+input[type=checkbox]::after{content:"✓";color:var(--onaccent);font-weight:700;font-size:16px;line-height:1;transform:scale(0);transition:transform .12s}
+input[type=checkbox]:checked{background:var(--sage)}
+input[type=checkbox]:checked::after{transform:scale(1)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.step{display:flex;align-items:center;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.step button{background:none;border:none;width:30px;height:32px;font-size:1.2rem;line-height:1;color:var(--terra)}
+.step output{min-width:24px;text-align:center;font-weight:700;font-size:.95rem}
+.x{background:none;border:none;color:var(--muted);font-size:1.4rem;line-height:1;padding:6px 8px}
+.add{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 16px 14px;border-top:1px solid var(--line)}
+.txt{flex:1 1 100%;min-width:0;font:inherit;font-size:1.05rem;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.txt::placeholder{color:var(--muted);font-style:italic}
+.add .sp{flex:1}
+.go{background:var(--terra);color:var(--onaccent);border:none;border-radius:10px;padding:10px 20px;font-weight:700}
+.newcat{border-color:var(--sage)}
+.newcat h3{margin:0;padding:14px 16px 0;font-family:Rye,Georgia,serif;font-weight:400;font-size:1.15rem;color:var(--sage)}
+.newcat .add{border-top:none}
+.newcat .go{background:var(--sage)}
+footer{text-align:center;color:var(--muted);font-size:.9rem;font-style:italic}
+footer button{display:block;margin:0 auto 12px;font-style:normal;font-size:.85rem;font-weight:600;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 18px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){input[type=checkbox]::after{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="tuft" viewBox="-14 -14 28 28" overflow="visible"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line y2="-13"/><line y2="-13" transform="rotate(30)"/><line y2="-13" transform="rotate(60)"/><line y2="-13" transform="rotate(90)"/><line y2="-13" transform="rotate(120)"/><line y2="-13" transform="rotate(150)"/><line y2="-13" transform="rotate(180)"/><line y2="-13" transform="rotate(210)"/><line y2="-13" transform="rotate(240)"/><line y2="-13" transform="rotate(270)"/><line y2="-13" transform="rotate(300)"/><line y2="-13" transform="rotate(330)"/></g></symbol>
+<symbol id="jtree" viewBox="0 0 100 142" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M50 140V92" stroke-width="8"/><path d="M50 96Q42 84 30 70" stroke-width="5"/><path d="M50 92Q58 80 70 62" stroke-width="5"/><path d="M50 92Q52 70 50 46" stroke-width="5"/><path d="M30 72Q22 62 15 55" stroke-width="3.5"/><path d="M70 62Q78 54 85 45" stroke-width="3.5"/></g>
+<use href="#tuft" x="13" y="51" width="30" height="30"/><use href="#tuft" x="57" y="43" width="30" height="30"/><use href="#tuft" x="33" y="23" width="34" height="34"/><use href="#tuft" x="3" y="41" width="24" height="24"/><use href="#tuft" x="74" y="30" width="24" height="24"/></symbol>
+</defs></svg>
+<svg class="hero" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Joshua trees against a desert sunset">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset=".55" style="stop-color:var(--sky2)"/><stop offset="1" style="stop-color:var(--sky3)"/></linearGradient></defs>
+<rect width="400" height="190" fill="url(#sky)"/>
+<g class="stars" fill="#fff"><circle cx="30" cy="22" r="1.4"/><circle cx="80" cy="48" r="1"/><circle cx="130" cy="16" r="1.5"/><circle cx="175" cy="40" r="1"/><circle cx="220" cy="20" r="1.3"/><circle cx="260" cy="52" r="1"/><circle cx="350" cy="30" r="1.4"/><circle cx="380" cy="60" r="1"/><circle cx="55" cy="75" r="1"/><circle cx="310" cy="14" r="1"/><circle cx="200" cy="66" r="1"/></g>
+<circle cx="305" cy="100" r="24" style="fill:var(--sun)"/>
+<path d="M0 140Q50 118 92 134T172 126L222 112L262 130T342 118T400 132V190H0Z" style="fill:var(--r1)"/>
+<path d="M0 172V158Q60 148 130 158T262 156T400 154V190H0Z" style="fill:var(--r2)"/>
+<g style="color:var(--tree)"><use href="#jtree" x="26" y="76" width="64" height="91"/><use href="#jtree" x="325" y="88" width="54" height="77"/><use href="#jtree" x="150" y="124" width="30" height="43"/><use href="#jtree" x="232" y="134" width="22" height="31"/></g>
+</svg>
+<main>
+<header>
+<h1>Joshua Tree Provisions</h1>
+<p class="tag">Stock the caravan before the long, golden road out to the high desert.</p>
+<div class="chips"><span class="chip" id="sync">Connecting…</span><span class="chip" id="count">0 of 0 packed</span></div>
+</header>
+<div class="empty" id="empty"><svg viewBox="0 0 100 142" aria-hidden="true"><use href="#jtree"/></svg>The desert’s wide open. Plant your first category below: Camp Kitchen, Spiky Snacks, Sunrise Coffee…</div>
+<div id="cats"></div>
+<section class="newcat"><h3>Plant a new category</h3><div class="add"><input class="txt" id="newcat" type="text" maxlength="60" placeholder="Camp Kitchen, Spiky Snacks…" autocomplete="off" enterkeyhint="done"><span class="sp"></span><button class="go" id="plant" type="button">Plant it</button></div></section>
+<footer><button id="reset" type="button">Unpack everything</button>Stay hydrated, wanderer. The desert doesn’t refill itself.</footer>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getDatabase,ref as dbRef,onValue,set as dbSet,update as dbUpdate,remove as dbRemove} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+var FIREBASE_CONFIG={
+  apiKey:"AIzaSyB6k4BtbXQv1tcN-2pHC7MntzouMdIuvoE",
+  authDomain:"grocery-list-app-8ad68.firebaseapp.com",
+  databaseURL:"https://grocery-list-app-8ad68-default-rtdb.firebaseio.com",
+  projectId:"grocery-list-app-8ad68",
+  storageBucket:"grocery-list-app-8ad68.firebasestorage.app",
+  messagingSenderId:"867905031296",
+  appId:"1:867905031296:web:5ff80d7f72829b7ba96a65"
+};
+var state={cats:{},items:{}},store=null,live=false,catEls={},itemEls={};
+var root=document.getElementById('cats');
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function byTs(a,b){return (a.t||0)-(b.t||0)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function ico(){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 100 142');s.setAttribute('aria-hidden','true');s.innerHTML='<use href="#jtree"/>';return s}
+function stepper(val,fn){
+  var w=el('div','step'),m=el('button',null,'−'),o=el('output',null,String(val)),p=el('button',null,'+');
+  m.type=p.type='button';m.setAttribute('aria-label','Fewer');p.setAttribute('aria-label','More');
+  m.onclick=function(){fn(-1)};p.onclick=function(){fn(1)};
+  w.appendChild(m);w.appendChild(o);w.appendChild(p);return {el:w,out:o};
+}
+function clamp(n){return Math.max(1,Math.min(99,n))}
+function buildItem(id){
+  var li=el('li'),lb=el('label'),cb=el('input'),nm=el('span','n'),x=el('button','x','×');
+  cb.type='checkbox';cb.onchange=function(){store&&store.patch('items',id,{done:cb.checked})};
+  var st=stepper(1,function(d){var it=state.items[id];if(it&&store)store.patch('items',id,{qty:clamp((it.qty||1)+d)})});
+  x.type='button';x.setAttribute('aria-label','Remove item');x.onclick=function(){store&&store.del('items',id)};
+  lb.appendChild(cb);lb.appendChild(nm);li.appendChild(lb);li.appendChild(st.el);li.appendChild(x);
+  return {li:li,cb:cb,nm:nm,out:st.out};
+}
+function buildCat(cid){
+  var sec=el('section'),head=el('div','ch'),h=el('h2'),del=el('button','x','×'),ul=el('ul'),add=el('div','add');
+  head.appendChild(ico());head.appendChild(h);head.appendChild(del);
+  del.type='button';del.setAttribute('aria-label','Remove category');
+  var armed=false,tm;
+  del.onclick=function(){
+    if(!armed){armed=true;del.textContent='Sure?';del.style.fontSize='.85rem';tm=setTimeout(function(){armed=false;del.textContent='×';del.style.fontSize=''},3000);return}
+    clearTimeout(tm);if(!store)return;
+    Object.keys(state.items).forEach(function(i){if(state.items[i].cat===cid)store.del('items',i)});
+    store.del('cats',cid);
+  };
+  var inp=el('input','txt'),qty=1,st=stepper(1,function(d){qty=clamp(qty+d);st.out.textContent=qty}),sp=el('span','sp'),go=el('button','go','Add');
+  inp.type='text';inp.maxLength=80;inp.placeholder='Add a provision…';inp.autocomplete='off';inp.setAttribute('enterkeyhint','done');
+  go.type='button';
+  function addIt(){
+    var n=inp.value.trim();if(!n||!store)return;
+    store.put('items',uid(),{cat:cid,name:n,qty:qty,done:false,t:Date.now()});
+    inp.value='';qty=1;st.out.textContent='1';inp.focus();
+  }
+  go.onclick=addIt;inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();addIt()}};
+  add.appendChild(inp);add.appendChild(st.el);add.appendChild(sp);add.appendChild(go);
+  sec.appendChild(head);sec.appendChild(ul);sec.appendChild(add);
+  return {sec:sec,h:h,ul:ul};
+}
+function render(){
+  var cids=Object.keys(state.cats).sort(function(a,b){return byTs(state.cats[a],state.cats[b])});
+  document.getElementById('empty').hidden=cids.length>0;
+  Object.keys(itemEls).forEach(function(id){var it=state.items[id];if(!it||!state.cats[it.cat]){itemEls[id].li.remove();delete itemEls[id]}});
+  Object.keys(catEls).forEach(function(id){if(!state.cats[id]){catEls[id].sec.remove();delete catEls[id]}});
+  var ref=root.firstChild,total=0,done=0;
+  cids.forEach(function(cid){
+    var ce=catEls[cid]||(catEls[cid]=buildCat(cid));
+    ce.h.textContent=state.cats[cid].name;
+    if(ce.sec!==ref)root.insertBefore(ce.sec,ref);else ref=ref.nextSibling;
+    var iids=Object.keys(state.items).filter(function(i){return state.items[i].cat===cid}).sort(function(a,b){return byTs(state.items[a],state.items[b])});
+    var r2=ce.ul.firstChild;
+    iids.forEach(function(iid){
+      var it=state.items[iid],ie=itemEls[iid]||(itemEls[iid]=buildItem(iid));
+      ie.nm.textContent=it.name;ie.out.textContent=it.qty||1;ie.cb.checked=!!it.done;ie.li.classList.toggle('done',!!it.done);
+      if(ie.li!==r2)ce.ul.insertBefore(ie.li,r2);else r2=r2.nextSibling;
+      total++;if(it.done)done++;
+    });
+  });
+  document.getElementById('count').textContent=done+' of '+total+' packed';
+  var s=document.getElementById('sync');
+  s.textContent=live?'● Live with the caravan':'○ Saved on this device only';
+  s.className='chip'+(live?' on':'');
+}
+function localStore(){
+  var K='jt-grocery-v1';
+  try{var s=JSON.parse(localStorage.getItem(K));if(s&&s.cats&&s.items)state=s}catch(e){}
+  function save(){try{localStorage.setItem(K,JSON.stringify(state))}catch(e){}render()}
+  return {
+    put:function(k,id,d){state[k][id]=d;save()},
+    patch:function(k,id,f){if(state[k][id]){state[k][id]=Object.assign({},state[k][id],f);save()}},
+    del:function(k,id){delete state[k][id];save()}
+  };
+}
+function dbStore(db){
+  ['cats','items'].forEach(function(k){
+    db.collection(k).onSnapshot(function(snap){
+      var o={};snap.docs.forEach(function(d){o[d.id]=Object.assign({},d.data())});
+      state[k]=o;render();
+    },function(){});
+  });
+  function ref(k,id){return db.doc(k+'/'+id)}
+  function guard(p){if(p&&p.catch)p.catch(function(){})}
+  return {
+    put:function(k,id,d){guard(ref(k,id).set(d))},
+    patch:function(k,id,f){guard(ref(k,id).update(f))},
+    del:function(k,id){guard(ref(k,id).delete())}
+  };
+}
+function plant(){
+  var inp=document.getElementById('newcat'),n=inp.value.trim();
+  if(!n||!store)return;
+  store.put('cats',uid(),{name:n,t:Date.now()});inp.value='';inp.focus();
+}
+document.getElementById('plant').onclick=plant;
+document.getElementById('newcat').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();plant()}};
+document.getElementById('reset').onclick=function(){
+  if(!store)return;
+  Object.keys(state.items).forEach(function(i){if(state.items[i].done)store.patch('items',i,{done:false})});
+};
+render();
+(function(){
+  var cfg=FIREBASE_CONFIG;
+  if(String(cfg.databaseURL).indexOf('PASTE')<0){
+    try{
+      var app=initializeApp(cfg),fdb=getDatabase(app);
+      var P=function(k,id){return dbRef(fdb,'jt/'+k+'/'+id)};
+      store={
+        put:function(k,id,d){dbSet(P(k,id),d).catch(function(){})},
+        patch:function(k,id,f){dbUpdate(P(k,id),f).catch(function(){})},
+        del:function(k,id){dbRemove(P(k,id)).catch(function(){})}
+      };
+      onValue(dbRef(fdb,'jt'),function(snap){
+        var v=snap.val()||{};state.cats=v.cats||{};state.items=v.items||{};live=true;render();
+      },function(){live=false;render()});
+      return;
+    }catch(e){}
+  }
+  store=localStore();render();
+})();
+</script>
+</body>
+</html>
